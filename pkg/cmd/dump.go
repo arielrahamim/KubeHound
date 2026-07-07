@@ -18,6 +18,9 @@ func InitDumpCmd(cmd *cobra.Command) {
 	cmd.PersistentFlags().Int("rate", config.DefaultK8sAPIRateLimitPerSecond, "Rate limit of requests/second to the Kubernetes API")
 	viper.BindPFlag(config.CollectorLiveRate, cmd.PersistentFlags().Lookup("rate")) //nolint: errcheck
 
+	cmd.PersistentFlags().String("healthcheck-endpoint", config.DefaultK8sAPIHealthCheckEndpoint, "Kubernetes API health endpoint to probe (set to /livez on managed control planes like GKE that drop /healthz)")
+	viper.BindPFlag(config.CollectorLiveHealthCheckEndpoint, cmd.PersistentFlags().Lookup("healthcheck-endpoint")) //nolint: errcheck
+
 	cmd.PersistentFlags().Int64("page-size", config.DefaultK8sAPIPageSize, "Number of entries retrieved by each call on the API (same for all Kubernetes entry types)")
 	viper.BindPFlag(config.CollectorLivePageSize, cmd.PersistentFlags().Lookup("page-size")) //nolint: errcheck
 

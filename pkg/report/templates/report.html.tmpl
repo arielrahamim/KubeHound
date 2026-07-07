@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KubeHound Report — {{.Model.Cluster}}</title>
+<style>{{.CSS}}</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="header">
+    <div class="header-top">
+      <h1>🐗 KubeHound Report</h1>
+      <span class="meta">{{.Model.Cluster}}{{if .Model.GeneratedAt}} · {{.Model.GeneratedAt}}{{end}}</span>
+      <span class="spacer"></span>
+      <div class="tabs" role="tablist">
+        <button class="tab" id="tabOverview" role="tab" aria-selected="true">Overview</button>
+        <button class="tab" id="tabChoke" role="tab" aria-selected="false">Choke Points</button>
+        <button class="tab" id="tabChains" role="tab" aria-selected="false">Attack Chains</button>
+        <button class="tab" id="tabReference" role="tab" aria-selected="false">Attack Reference</button>
+      </div>
+      <button class="theme-toggle" id="themeToggle" title="Toggle dark mode" aria-label="Toggle dark mode">◐</button>
+    </div>
+    <div class="kpis">
+      <div class="kpi crit"><span class="val" id="kpiCrit">{{.Model.CriticalPaths}}</span><span class="lbl">Critical Paths</span></div>
+      <div class="kpi"><span class="val" id="kpiEnt">{{.Model.TotalVertices}}</span><span class="lbl">Entities</span></div>
+      <div class="kpi"><span class="val" id="kpiEsc">{{.Model.ContainerEscapes}}</span><span class="lbl">Container Escapes</span></div>
+      <div class="kpi"><span class="val" id="kpiNode">{{.Model.NodeCount}}</span><span class="lbl">Nodes</span></div>
+    </div>
+  </header>
+
+  <div class="views">
+
+  <!-- ============ OVERVIEW ============ -->
+  <section id="viewOverview" class="view">
+    <div class="lists-row">
+      <div class="card">
+        <h2>Attack Vectors</h2>
+        <div class="barlist" id="vectorList"></div>
+      </div>
+      <div class="card">
+        <h2>Namespaces <span class="sub">— by critical nodes</span></h2>
+        <div class="barlist" id="nsList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CHOKE POINTS ============ -->
+  <section id="viewChoke" class="view hidden">
+    <div class="card card-fill">
+      <h2>Fix First — Choke Points <span class="sub">— nodes on the most critical paths (click to filter chains)</span></h2>
+      <div class="table-wrap" id="chokeTableWrap">
+      <table id="chokeTable">
+        <colgroup><col style="width:52%"><col style="width:22%"><col style="width:26%"></colgroup>
+        <thead><tr><th>Resource</th><th>Type</th><th class="num-cell">Reached by</th></tr></thead>
+        <tbody id="chokeBody"></tbody>
+      </table>
+      </div>
+      <div class="chain-footer">
+        <div class="count-note" id="chokeCount"></div>
+        <div class="chain-pager">
+          <button id="chokePrev" aria-label="Previous page">‹</button>
+          <span class="counter" id="chokePageLabel">1 / 1</span>
+          <button id="chokeNext" aria-label="Next page">›</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ATTACK CHAINS ============ -->
+  <section id="viewChains" class="view hidden">
+    <div class="card card-fill">
+      <h2>Top Attack Chains</h2>
+      <div class="chain-controls">
+        <span class="label">Max hops</span>
+        <span class="hops"><input type="range" id="hopsSlider" min="1" max="1" value="1"></span>
+        <span id="hopsVal" style="font-variant-numeric:tabular-nums">–</span>
+        <span class="spacer"></span>
+        <span class="filter-note hidden" id="chokeFilterNote"></span>
+      </div>
+      <div class="filters filters-inline">
+        <span class="label">Filter vectors</span>
+        <div class="chips" id="vectorChips"></div>
+        <button class="reset" id="resetBtn">Reset</button>
+      </div>
+      <div class="table-wrap" id="chainsTableWrap">
+      <table id="chainsTable">
+        <colgroup><col style="width:64%"><col style="width:10%"><col style="width:10%"><col style="width:16%"></colgroup>
+        <thead>
+          <tr>
+            <th>Chain</th>
+            <th class="num-cell sortable" data-sort="count">×N</th>
+            <th class="num-cell sortable" data-sort="hops">Hops</th>
+            <th>Vectors</th>
+          </tr>
+        </thead>
+        <tbody id="chainsBody"></tbody>
+      </table>
+      </div>
+      <div class="chain-footer">
+        <div class="count-note" id="chainCount"></div>
+        <div class="chain-pager">
+          <button id="chainPrev" aria-label="Previous page">‹</button>
+          <span class="counter" id="chainPageLabel">1 / 1</span>
+          <button id="chainNext" aria-label="Next page">›</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ATTACK REFERENCE ============ -->
+  <section id="viewReference" class="view hidden">
+    <div class="card card-fill">
+      <h2>Attack Reference <span class="sub">— all KubeHound attacks; highlighted = present in this cluster</span></h2>
+      <div class="carousel">
+        <div id="attackCard"></div>
+        <div class="carousel-nav">
+          <button id="prevBtn" aria-label="Previous">‹</button>
+          <span class="counter" id="counter">1 / 1</span>
+          <button id="nextBtn" aria-label="Next">›</button>
+        </div>
+        <div class="dots" id="dots"></div>
+      </div>
+    </div>
+  </section>
+
+  </div>
+
+</div>
+<div id="tip"></div>
+<script>window.__MODEL__ = {{.ModelJSON}};</script>
+<script>{{.JS}}</script>
+</body>
+</html>

@@ -210,16 +210,21 @@ func (c *k8sAPICollector) Name() string {
 
 func (c *k8sAPICollector) HealthCheck(ctx context.Context) (bool, error) {
 	l := log.Logger(ctx)
-	l.Debug("Requesting /healthz endpoint")
 
-	rawRes, err := c.clientset.Discovery().RESTClient().Get().AbsPath("/healthz").DoRaw(ctx)
+	endpoint := c.cfg.HealthCheckEndpoint
+	if endpoint == "" {
+		endpoint = config.DefaultK8sAPIHealthCheckEndpoint
+	}
+	l.Debugf("Requesting %s endpoint", endpoint)
+
+	rawRes, err := c.clientset.Discovery().RESTClient().Get().AbsPath(endpoint).DoRaw(ctx)
 	if err != nil {
-		return false, fmt.Errorf("/healthz bad request: %w", err)
+		return false, fmt.Errorf("%s bad request: %w", endpoint, err)
 	}
 
 	res := string(rawRes)
 	if res != "ok" {
-		return false, fmt.Errorf("/healthz request not ok: response: %s", res)
+		return false, fmt.Errorf("%s request not ok: response: %s", endpoint, res)
 	}
 
 	return true, nil

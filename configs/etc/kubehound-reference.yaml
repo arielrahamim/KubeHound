@@ -19,6 +19,10 @@ collector:
     # and the bulk of that is spent waiting on rate limit. As such increasing this will improve performance roughly linearly.
     rate_limit_per_second: 60
 
+    # API server endpoint used for the dependency health check.
+    # Managed control planes (e.g. GKE) drop the legacy /healthz alias; set to /livez or /readyz there.
+    # health_check_endpoint: /healthz
+
     # Number of entries retrieved by each call on the API (same for all Kubernetes entry types)
     # page_size: 500
 

@@ -39,9 +39,10 @@ func TestMustLoadConfig(t *testing.T) {
 					},
 					// This is always set as the default value
 					Live: &K8SAPICollectorConfig{
-						PageSize:           500,
-						PageBufferSize:     10,
-						RateLimitPerSecond: 100,
+						PageSize:            500,
+						PageBufferSize:      10,
+						RateLimitPerSecond:  100,
+						HealthCheckEndpoint: DefaultK8sAPIHealthCheckEndpoint,
 					},
 				},
 				MongoDB: MongoDBConfig{
@@ -118,9 +119,10 @@ func TestMustLoadConfig(t *testing.T) {
 						},
 					},
 					Live: &K8SAPICollectorConfig{
-						PageSize:           500,
-						PageBufferSize:     10,
-						RateLimitPerSecond: 100,
+						PageSize:            500,
+						PageBufferSize:      10,
+						RateLimitPerSecond:  100,
+						HealthCheckEndpoint: DefaultK8sAPIHealthCheckEndpoint,
 					},
 				},
 				MongoDB: MongoDBConfig{

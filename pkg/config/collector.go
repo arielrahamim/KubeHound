@@ -6,18 +6,20 @@ const (
 )
 
 const (
-	DefaultK8sAPIPageSize           int64 = 500
-	DefaultK8sAPIPageBufferSize     int32 = 10
-	DefaultK8sAPIRateLimitPerSecond int   = 100
-	DefaultK8sAPINonInteractive     bool  = false
-	DefaultArchiveNoCompress        bool  = false
+	DefaultK8sAPIPageSize            int64  = 500
+	DefaultK8sAPIPageBufferSize      int32  = 10
+	DefaultK8sAPIRateLimitPerSecond  int    = 100
+	DefaultK8sAPINonInteractive      bool   = false
+	DefaultK8sAPIHealthCheckEndpoint string = "/healthz"
+	DefaultArchiveNoCompress         bool   = false
 
-	CollectorLiveRate              = "collector.live.rate_limit_per_second"
-	CollectorLivePageSize          = "collector.live.page_size"
-	CollectorLivePageBufferSize    = "collector.live.page_buffer_size"
-	CollectorNonInteractive        = "collector.non_interactive"
-	CollectorFileArchiveNoCompress = "collector.file.archive.no_compress"
-	CollectorFileDirectory         = "collector.file.directory"
+	CollectorLiveRate                = "collector.live.rate_limit_per_second"
+	CollectorLivePageSize            = "collector.live.page_size"
+	CollectorLivePageBufferSize      = "collector.live.page_buffer_size"
+	CollectorLiveHealthCheckEndpoint = "collector.live.health_check_endpoint"
+	CollectorNonInteractive          = "collector.non_interactive"
+	CollectorFileArchiveNoCompress   = "collector.file.archive.no_compress"
+	CollectorFileDirectory           = "collector.file.directory"
 )
 
 // CollectorConfig configures collector specific parameters.
@@ -30,9 +32,10 @@ type CollectorConfig struct {
 
 // K8SAPICollectorConfig configures the K8sAPI collector.
 type K8SAPICollectorConfig struct {
-	PageSize           int64 `mapstructure:"page_size"`             // Number of entry being retrieving by each call on the API (same for all Kubernetes entry types)
-	PageBufferSize     int32 `mapstructure:"page_buffer_size"`      // Number of pages to buffer
-	RateLimitPerSecond int   `mapstructure:"rate_limit_per_second"` // Rate limiting per second across all calls (same for all kubernetes entry types) against the Kubernetes API
+	PageSize            int64  `mapstructure:"page_size"`             // Number of entry being retrieving by each call on the API (same for all Kubernetes entry types)
+	PageBufferSize      int32  `mapstructure:"page_buffer_size"`      // Number of pages to buffer
+	RateLimitPerSecond  int    `mapstructure:"rate_limit_per_second"` // Rate limiting per second across all calls (same for all kubernetes entry types) against the Kubernetes API
+	HealthCheckEndpoint string `mapstructure:"health_check_endpoint"` // API server health path; managed control planes (e.g. GKE) drop the legacy /healthz alias, set to /livez
 }
 
 // FileCollectorConfig configures the file collector.

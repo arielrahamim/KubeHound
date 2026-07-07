@@ -5,6 +5,7 @@ import (
 
 	"github.com/DataDog/KubeHound/pkg/cmd"
 	"github.com/DataDog/KubeHound/pkg/kubehound/core"
+	"github.com/DataDog/KubeHound/pkg/report"
 	"github.com/DataDog/KubeHound/pkg/telemetry/log"
 	"github.com/spf13/cobra"
 )
@@ -53,6 +54,15 @@ var (
 			l.Warn("http://localhost:8888")
 			// Yes, we should change that :D
 			l.Warn("Default password being 'admin'")
+
+			// Auto-generate the standalone HTML report. A failure here must not fail the
+			// run: the graph is already built and available in the UI.
+			reportPath, err := report.Generate(cobraCmd.Context(), khCfg, report.DefaultOutputPath, false)
+			if err != nil {
+				l.Warn("Report generation failed", log.ErrorField(err))
+			} else {
+				l.Warn("KubeHound report written", log.String("path", reportPath))
+			}
 
 			return nil
 		},

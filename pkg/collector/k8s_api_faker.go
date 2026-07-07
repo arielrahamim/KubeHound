@@ -145,9 +145,10 @@ func FakeEndpoint(name string, namespace string, ports []int32) *discoveryv1.End
 
 func NewTestK8sAPICollector(ctx context.Context, clientset *fake.Clientset) CollectorClient {
 	cfg := &config.K8SAPICollectorConfig{
-		PageSize:           config.DefaultK8sAPIPageSize,
-		PageBufferSize:     config.DefaultK8sAPIPageBufferSize,
-		RateLimitPerSecond: config.DefaultK8sAPIRateLimitPerSecond,
+		PageSize:            config.DefaultK8sAPIPageSize,
+		PageBufferSize:      config.DefaultK8sAPIPageBufferSize,
+		RateLimitPerSecond:  config.DefaultK8sAPIRateLimitPerSecond,
+		HealthCheckEndpoint: config.DefaultK8sAPIHealthCheckEndpoint,
 	}
 
 	return &k8sAPICollector{

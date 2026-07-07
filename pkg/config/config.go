@@ -100,6 +100,7 @@ func SetDefaultValues(ctx context.Context, v *viper.Viper) {
 	v.SetDefault(CollectorLivePageSize, DefaultK8sAPIPageSize)
 	v.SetDefault(CollectorLivePageBufferSize, DefaultK8sAPIPageBufferSize)
 	v.SetDefault(CollectorLiveRate, DefaultK8sAPIRateLimitPerSecond)
+	v.SetDefault(CollectorLiveHealthCheckEndpoint, DefaultK8sAPIHealthCheckEndpoint)
 	v.SetDefault(CollectorNonInteractive, DefaultK8sAPINonInteractive)
 
 	// File collector module
